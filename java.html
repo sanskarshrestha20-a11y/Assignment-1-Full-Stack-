@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JavaScript Tasks – Calculator, Coin Flip & Registration</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+body {
+    background-color: #f8f9fa;
+    padding: 20px;
+}
+.task-card {
+    margin-bottom: 30px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+.result-area {
+    margin-top: 15px;
+    font-weight: bold;
+    padding: 10px;
+    background-color: #e9ecef;
+    border-radius: 5px;
+}
+footer {
+    text-align: center;
+    margin-top: 30px;
+    color: #6c757d;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<h1 class="text-center mb-4">JavaScript Practical Tasks</h1>
+
+<!-- CALCULATOR -->
+<div class="card task-card">
+<div class="card-header bg-primary text-white">
+<h3>🧮 Quick Calculator</h3>
+</div>
+
+<div class="card-body">
+<div class="row g-3 align-items-end">
+
+<div class="col-md-3">
+<label>Number 1</label>
+<input type="number" id="txtNo1" class="form-control">
+</div>
+
+<div class="col-md-3">
+<label>Number 2</label>
+<input type="number" id="txtNo2" class="form-control">
+</div>
+
+<div class="col-md-3">
+<label>Operation</label>
+<select id="ddOperator" class="form-select">
+<option value="add">Add</option>
+<option value="subtract">Subtract</option>
+<option value="multiply">Multiply</option>
+<option value="divide">Divide</option>
+</select>
+</div>
+
+<div class="col-md-3">
+<button class="btn btn-success w-100" onclick="calculate()">Calculate</button>
+</div>
+
+</div>
+
+<div id="result" class="result-area">Result will appear here</div>
+</div>
+</div>
+
+<!-- COIN FLIP -->
+<div class="card task-card">
+<div class="card-header bg-warning">
+<h3>🪙 Coin Flip</h3>
+</div>
+
+<div class="card-body text-center">
+<h2 id="coinResult">---</h2>
+<button class="btn btn-dark" onclick="flipCoin()">Flip Again</button>
+</div>
+</div>
+
+<!-- REGISTRATION -->
+<div class="card task-card">
+<div class="card-header bg-success text-white">
+<h3>📝 Registration Form</h3>
+</div>
+
+<div class="card-body">
+<form id="registrationForm">
+<div class="row g-3">
+
+<div class="col-md-6">
+<input type="text" id="firstname" class="form-control" placeholder="Firstname">
+</div>
+
+<div class="col-md-6">
+<input type="text" id="surname" class="form-control" placeholder="Surname">
+</div>
+
+<div class="col-md-6">
+<input type="email" id="email" class="form-control" placeholder="Email">
+</div>
+
+<div class="col-md-6">
+<input type="tel" id="telephone" class="form-control" placeholder="Telephone">
+</div>
+
+<div class="col-12">
+<label>Session:</label><br>
+
+<input type="radio" name="session" id="amRadio" value="AM"> AM
+<input type="radio" name="session" id="pmRadio" value="PM"> PM
+</div>
+
+<div class="col-12">
+<button type="button" class="btn btn-primary" onclick="validateRegistration()">Submit</button>
+<button type="reset" class="btn btn-secondary">Clear</button>
+</div>
+
+</div>
+</form>
+
+<div id="regMessage" class="result-area mt-3"></div>
+</div>
+</div>
+
+<footer>All fields marked * are required</footer>
+</div>
+
+<script>
+// CALCULATOR
+function calculate() {
+const num1 = document.getElementById('txtNo1').value.trim();
+const num2 = document.getElementById('txtNo2').value.trim();
+const op = document.getElementById('ddOperator').value;
+const resultDiv = document.getElementById('result');
+
+if (num1 === "" || num2 === "") {
+resultDiv.innerHTML = "❌ Enter both numbers";
+return;
+}
+
+const n1 = parseFloat(num1);
+const n2 = parseFloat(num2);
+
+if (isNaN(n1) || isNaN(n2)) {
+resultDiv.innerHTML = "❌ Invalid numbers";
+return;
+}
+
+let answer;
+
+switch (op) {
+case "add":
+answer = n1 + n2;
+break;
+case "subtract":
+answer = n1 - n2;
+break;
+case "multiply":
+answer = n1 * n2;
+break;
+case "divide":
+if (Math.abs(n2) < 1e-10) {
+resultDiv.innerHTML = "❌ Cannot divide by zero";
+return;
+}
+answer = n1 / n2;
+break;
+}
+
+resultDiv.innerHTML = `✅ Result: ${answer}`;
+}
+
+// COIN FLIP
+function flipCoin() {
+const result = Math.random() < 0.5 ? "HEADS" : "TAILS";
+const coin = document.getElementById("coinResult");
+
+coin.innerHTML = result;
+coin.style.color = result === "HEADS" ? "green" : "blue";
+}
+
+window.addEventListener("load", flipCoin);
+
+// REGISTRATION VALIDATION
+function validateRegistration() {
+
+const firstname = document.getElementById('firstname').value.trim();
+const surname = document.getElementById('surname').value.trim();
+const email = document.getElementById('email').value.trim();
+const telephone = document.getElementById('telephone').value.trim();
+
+const am = document.getElementById('amRadio').checked;
+const pm = document.getElementById('pmRadio').checked;
+
+const msg = document.getElementById('regMessage');
+
+msg.style.backgroundColor = "#e9ecef";
+
+// required fields
+if (!firstname || !surname || !email || !telephone) {
+msg.innerHTML = "❌ Fill all required fields";
+msg.style.backgroundColor = "#f8d7da";
+return;
+}
+
+// email validation
+const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+if (!emailRegex.test(email)) {
+msg.innerHTML = "❌ Invalid email format";
+msg.style.backgroundColor = "#f8d7da";
+return;
+}
+
+// phone validation
+const phoneRegex = /^[0-9+\-\s]{5,}$/;
+if (!phoneRegex.test(telephone)) {
+msg.innerHTML = "❌ Invalid phone number";
+msg.style.backgroundColor = "#f8d7da";
+return;
+}
+
+// session check
+if (!am && !pm) {
+msg.innerHTML = "❌ Select AM or PM";
+msg.style.backgroundColor = "#f8d7da";
+return;
+}
+
+const session = am ? "AM" : "PM";
+
+msg.innerHTML = `✅ Registration successful! Session: ${session}`;
+msg.style.backgroundColor = "#d1e7dd";
+}
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
